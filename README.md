@@ -39,7 +39,7 @@ cd build && ./siege_pet
 
 - **左键单击**：触发互动动作（`Interact`）
 - **左键长按拖动**：拎起移动，松手后受重力落回屏幕底部
-- **右键单击**：弹出原生功能菜单（更换模型、切换动作、开关自动散步、翻转朝向、缩放大小、退出程序）
+- **右键单击**：弹出原生功能菜单（更换模型、切换动作、开关自动散步、开关鼠标穿透、翻转朝向、缩放大小、退出程序）
 - **`[` / `]`**：切换上一套 / 下一套皮肤
 - **数字键 `1` ~ `5`**：直接切换对应的 5 套皮肤
 - **`W`**：开/关自动散步
@@ -59,3 +59,19 @@ cd build && ./siege_pet
 - `--fps <int>`：帧率上限（默认 60）
 - `--margin-bottom <px>`：底部留白（避开 Dock/任务栏）
 - `--no-walk`：启动时关闭自动散步
+- `--models <dir>`：指定模型目录路径（默认自动查找当前目录或可执行文件同级目录下的 `models/`）
+
+## 版权与免责声明
+
+### 1. 游戏素材版权
+- 本仓库 `models/` 目录下包含的角色形象、贴图及 Spine 骨骼动画资源均来源于手游《明日方舟》（Arknights），其全部知识产权与版权归 **上海鹰角网络科技有限公司（Hypergryph）** 所有。
+- 本项目为非官方、非商业性质的爱好者技术学习项目，仅供个人学习、研究与桌面美化交流使用，**严禁用于任何商业用途或盈利行为**。
+- 若相关版权方认为本仓库内容侵犯了合法权益，请通过 GitHub Issue 或邮件联系作者，确认后将第一时间配合移除相关资源。
+
+### 2. 第三方依赖与致谢
+- **[Spine Runtimes (`spine-cpp` 3.8)](https://github.com/EsotericSoftware/spine-runtimes)**：构建时自动从官方仓库拉取，使用需遵守 [Spine Runtimes License](https://github.com/EsotericSoftware/spine-runtimes/blob/3.8/LICENSE)。
+- **[GLFW](https://www.glfw.org/)**（zlib/libpng License）、**[stb_image.h](https://github.com/nothings/stb)**（MIT / Public Domain）、**GTK3 / PyGObject**（LGPL）。
+- 创意致谢开源桌宠项目 **[ArkPets](https://github.com/isHarryh/Ark-Pets)**。
+
+### 3. 免责声明
+- 本项目源代码按“现状（AS IS）”提供，不附带任何明示或暗示的保证。因使用、修改或分发本项目所引发的任何直接或间接后果，均由使用者自行承担。
