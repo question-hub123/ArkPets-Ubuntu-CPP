@@ -1,0 +1,5 @@
+build/
+siege_pet
+*.o
+*.a
+.DS_Store
