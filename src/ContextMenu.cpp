@@ -41,6 +41,7 @@ std::string serializeMenuState(const MenuState &state) {
     oss << "\"cursorX\":" << state.cursorX << ",";
     oss << "\"cursorY\":" << state.cursorY << ",";
     oss << "\"allowWalk\":" << (state.allowWalk ? "true" : "false") << ",";
+    oss << "\"clickThrough\":" << (state.clickThrough ? "true" : "false") << ",";
     oss << "\"scale\":" << std::fixed << std::setprecision(2) << state.scale << ",";
 
     oss << "\"skins\":[";
@@ -128,6 +129,12 @@ walk_item = Gtk.CheckMenuItem(label='自动散步')
 walk_item.set_active(bool(data.get('allowWalk', True)))
 walk_item.connect('activate', lambda _w: choose('toggle_walk'))
 menu.append(walk_item)
+
+# 3b. Click-through toggle
+ct_item = Gtk.CheckMenuItem(label='鼠标穿透 (按住 Alt 可临时操作)')
+ct_item.set_active(bool(data.get('clickThrough', False)))
+ct_item.connect('activate', lambda _w: choose('toggle_click_through'))
+menu.append(ct_item)
 
 # 4. Flip facing
 flip_item = Gtk.MenuItem(label='翻转朝向')

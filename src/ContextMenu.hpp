@@ -19,6 +19,7 @@ struct MenuState {
     std::vector<SkinItem> skins;
     std::vector<AnimItem> animations;
     bool allowWalk = true;
+    bool clickThrough = false;
     float scale = 1.0f;
     int cursorX = 0;
     int cursorY = 0;

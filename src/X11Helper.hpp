@@ -65,11 +65,26 @@ inline bool getGlobalCursorPos(GLFWwindow *win, int &outX, int &outY) {
     return false;
 }
 
+inline bool isAltPressed(GLFWwindow *win) {
+    Display *dpy = glfwGetX11Display();
+    if (!dpy) return false;
+
+    Window rootRet = 0, childRet = 0;
+    int rootX = 0, rootY = 0, winX = 0, winY = 0;
+    unsigned int mask = 0;
+    if (XQueryPointer(dpy, DefaultRootWindow(dpy), &rootRet, &childRet,
+                      &rootX, &rootY, &winX, &winY, &mask)) {
+        return (mask & Mod1Mask) != 0;
+    }
+    return false;
+}
+
 } // namespace X11Helper
 #else
 namespace X11Helper {
 inline void applyPetWindowHints(GLFWwindow *) {}
 inline void setClickThrough(GLFWwindow *, bool) {}
 inline bool getGlobalCursorPos(GLFWwindow *, int &, int &) { return false; }
+inline bool isAltPressed(GLFWwindow *) { return false; }
 } // namespace X11Helper
 #endif

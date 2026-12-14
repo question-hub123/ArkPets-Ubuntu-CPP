@@ -216,7 +216,7 @@ void PetApp::printControls() const {
               << "  S               : 切换特殊动作 (Sit / Sleep / Special)\n"
               << "  F               : 翻转朝向\n"
               << "  滚轮 或 +/-     : 缩放大小\n"
-              << "  T               : 开启鼠标穿透 (终端按 Ctrl+C 退出)\n"
+              << "  T               : 开关鼠标穿透 (穿透时按住 Alt 可临时拖动或右键菜单)\n"
               << "  Q / Esc         : 退出\n"
               << "====================================================\n" << std::endl;
 }
@@ -319,6 +319,7 @@ void PetApp::playAnimationFromMenu(const std::string &animName) {
 void PetApp::openContextMenu() {
     MenuState ms;
     ms.allowWalk = cfg_.allowWalk;
+    ms.clickThrough = clickThrough_;
     ms.scale = cfg_.scale;
     X11Helper::getGlobalCursorPos(window_, ms.cursorX, ms.cursorY);
 
@@ -355,6 +356,8 @@ void PetApp::handleMenuAction(const std::string &action) {
         cfg_.allowWalk = !cfg_.allowWalk;
         if (!cfg_.allowWalk && state_ == State::Walk) enterIdle();
         std::cout << "[Walk] " << (cfg_.allowWalk ? "ON" : "OFF") << std::endl;
+    } else if (action == "toggle_click_through") {
+        setClickThroughEnabled(!clickThrough_);
     } else if (action == "flip") {
         facingRight_ = !facingRight_;
     } else if (action.rfind("skin:", 0) == 0) {
@@ -399,6 +402,23 @@ void PetApp::setScale(float newScale) {
 
     cfg_.scale = newScale;
     updateWindowSize();
+}
+
+void PetApp::setClickThroughEnabled(bool enable) {
+    clickThrough_ = enable;
+    syncClickThrough();
+    std::cout << "[ClickThrough] "
+              << (clickThrough_ ? "ON (hold Alt to drag or right-click menu)" : "OFF")
+              << std::endl;
+}
+
+void PetApp::syncClickThrough() {
+    bool altHeld = clickThrough_ && X11Helper::isAltPressed(window_);
+    bool desired = clickThrough_ && !altHeld && !mouseDown_;
+    if (desired != effectiveClickThrough_) {
+        effectiveClickThrough_ = desired;
+        X11Helper::setClickThrough(window_, effectiveClickThrough_);
+    }
 }
 
 void PetApp::updateWindowSize() {
@@ -517,6 +537,7 @@ void PetApp::run() {
         dt = std::min(dt, 0.05f); // clamp large spikes
 
         glfwPollEvents();
+        syncClickThrough();
         std::string menuAction;
         if (contextMenu_.pollAction(menuAction)) {
             handleMenuAction(menuAction);
@@ -648,9 +669,7 @@ void PetApp::handleKey(int key, int action) {
         setScale(cfg_.scale - 0.1f);
         break;
     case GLFW_KEY_T:
-        clickThrough_ = !clickThrough_;
-        X11Helper::setClickThrough(window_, clickThrough_);
-        std::cout << "[ClickThrough] " << (clickThrough_ ? "ON (press Ctrl+C in terminal to exit)" : "OFF") << std::endl;
+        setClickThroughEnabled(!clickThrough_);
         break;
     default:
         break;

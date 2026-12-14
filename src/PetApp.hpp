@@ -55,6 +55,8 @@ private:
     void openContextMenu();
     void handleMenuAction(const std::string &action);
     void setScale(float newScale);
+    void setClickThroughEnabled(bool enable);
+    void syncClickThrough();
     void printControls() const;
 
     // GLFW callbacks
@@ -84,6 +86,7 @@ private:
     State state_ = State::Idle;
     bool facingRight_ = true;
     bool clickThrough_ = false;
+    bool effectiveClickThrough_ = false;
     float stateTimer_ = 0.0f;
     float nextActionTime_ = 4.0f;
     int specialPoseIdx_ = 0;
