@@ -1,6 +1,6 @@
 # ArkPets-Ubuntu-CPP（推进之王 / 维娜·维多利亚 极简原生版）
 
-纯 **C++17 + Spine-CPP 3.8 + GLFW + OpenGL + X11** 原生桌宠，**零 Java 依赖**，仅保留推进之王与异格维娜·维多利亚的全部 5 套皮肤（模型仅 3.2 MB）。
+纯 **C++17 + Spine-CPP 3.8 + GLFW + OpenGL + X11** 原生桌宠，**零 Java 依赖**，仅保留推进之王与异格维娜·维多利亚的全部 5 套皮肤（模型仅 3.2 MB）。如需添加模型，可以去https://github.com/isHarryh/Ark-Models自行下载对应模型放入models文件夹
 
 ## 包含皮肤
 
